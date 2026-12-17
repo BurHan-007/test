@@ -1,22 +1,106 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>For You ❤️</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#07030a">
+<title>A gift for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --pink:#ff8fb8; --deep:#07030a; }
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  html, body { height:100%; background:var(--deep); color:#f6e9ef; overflow:hidden;
+    font-family:Inter, system-ui, sans-serif; touch-action:none; overscroll-behavior:none; }
+  #stage { position:fixed; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity 2s ease; }
+  #stage.on { opacity:1; }
+
+  /* ---------- gift screen ---------- */
+  #gift { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:28px; padding:24px; text-align:center; z-index:10; transition:opacity .9s ease, transform .9s ease;
+    background:radial-gradient(ellipse at 50% 42%, #2a0b1c 0%, #0d0410 55%, var(--deep) 100%); }
+  #gift.gone { opacity:0; transform:scale(1.06); pointer-events:none; }
+  .box { width:120px; height:120px; position:relative; animation:float 3.2s ease-in-out infinite; }
+  .box svg { width:100%; height:100%; filter:drop-shadow(0 10px 30px rgba(255,90,150,.35)); }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-10px) rotate(2deg)} }
+  #gift h1 { font-family:'Playfair Display', serif; font-weight:500; font-size:clamp(26px,7vw,40px); line-height:1.2; }
+  #gift p { font-size:15px; opacity:.65; margin-top:-14px; }
+  #open { appearance:none; border:0; cursor:pointer; font:500 17px Inter, sans-serif; color:#fff; letter-spacing:.3px;
+    padding:17px 38px; border-radius:999px; min-width:220px;
+    background:linear-gradient(135deg,#ff5f9e,#c2185b); box-shadow:0 10px 30px rgba(255,70,140,.4), inset 0 1px 0 rgba(255,255,255,.25);
+    animation:pulse 2.2s ease-in-out infinite; }
+  #open:active { transform:scale(.96); }
+  #open[disabled] { opacity:.7; animation:none; }
+  @keyframes pulse { 0%,100%{box-shadow:0 10px 30px rgba(255,70,140,.4), 0 0 0 0 rgba(255,95,158,.5)} 60%{box-shadow:0 10px 30px rgba(255,70,140,.4), 0 0 0 16px rgba(255,95,158,0)} }
+
+  /* ---------- flower overlay ---------- */
+  .hud { position:fixed; z-index:5; pointer-events:none; opacity:0; transition:opacity 1.6s ease 1.2s; }
+  .on ~ .hud, .hud.on { opacity:1; }
+  #count { top:calc(env(safe-area-inset-top) + 22px); left:22px; }
+  #count b { display:block; font-family:'Playfair Display', serif; font-weight:500; font-size:34px; letter-spacing:.5px; }
+  #count span { display:block; font-size:12px; opacity:.75; line-height:1.5; }
+  #caption { left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 34px); text-align:center; padding:0 24px;
+    font-family:'Playfair Display', serif; font-size:clamp(20px,5.6vw,30px); line-height:1.3; text-shadow:0 2px 20px #000; }
+  #caption small { display:block; font-family:Inter, sans-serif; font-size:12px; opacity:.55; margin-top:10px; letter-spacing:.4px; }
+  #lang { position:fixed; z-index:5; left:0; right:0; top:calc(env(safe-area-inset-top) + 22px); text-align:right;
+    padding-right:22px; font-size:13px; color:var(--pink); opacity:0; transition:opacity .5s; pointer-events:none; }
+</style>
 </head>
 <body>
 
-<div class="container">
-    <h1>Will you be my forever my jaanu Allu Baby? 💍❤️</h1>
-    <p>You make my world beautiful 🌎✨</p>
+<section id="gift">
+  <div class="box" aria-hidden="true">
+    <svg viewBox="0 0 120 120">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#b0124f"/></linearGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3ec"/><stop offset="1" stop-color="#ffb3cb"/></linearGradient>
+      </defs>
+      <rect x="18" y="50" width="84" height="60" rx="8" fill="url(#g1)"/>
+      <rect x="12" y="38" width="96" height="20" rx="6" fill="#e33a7c"/>
+      <rect x="53" y="38" width="14" height="72" fill="url(#g2)"/>
+      <path d="M60 38 C44 18 26 24 34 34 C38 39 50 39 60 38 Z" fill="url(#g2)"/>
+      <path d="M60 38 C76 18 94 24 86 34 C82 39 70 39 60 38 Z" fill="url(#g2)"/>
+      <circle cx="60" cy="38" r="6" fill="#fff0f5"/>
+    </svg>
+  </div>
+  <h1 id="title">Something for you</h1>
+  <p>made with a little love</p>
+  <button id="open" type="button">Open your gift</button>
+</section>
 
-    <div class="buttons">
-        <button class="yes-btn" onclick="goToYes()">YES ❤️</button>
-        <button class="no-btn" id="noBtn">NO 😢</button>
-    </div>
-</div>
+<canvas id="stage"></canvas>
+<div id="count" class="hud"><b id="num">0</b><span>times “I love you”</span><span id="langs">0 languages</span></div>
+<div id="lang"></div>
+<div id="caption" class="hud"><span id="capText">every petal says “I love you”</span><small>drag to turn the flower</small></div>
 
-<script src="script.js"></script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+// Optional personalisation: ?to=Name
+const params = new URLSearchParams(location.search);
+const to = (params.get('to') || '').trim().slice(0, 40);
+if (to) {
+  document.getElementById('title').textContent = 'Something for ' + to;
+  document.getElementById('capText').textContent = 'for ' + to + ', in every language I could find';
+}
+
+const btn = document.getElementById('open');
+btn.addEventListener('click', async () => {
+  btn.disabled = true; btn.textContent = 'Opening…';
+  try {
+    const mod = await import('./flower.js');
+    await document.fonts?.ready;
+    mod.start(document.getElementById('stage'));
+    document.getElementById('gift').classList.add('gone');
+    setTimeout(() => document.getElementById('gift').remove(), 1000);
+  } catch (e) {
+    console.error(e);
+    btn.disabled = false; btn.textContent = 'Tap to try again';
+  }
+}, { once:false });
+</script>
 </body>
 </html>
